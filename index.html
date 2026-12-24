@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compras internacionais em reais</title>
+  <meta name="description" content="Converte uma compra em dólar, euro, libra ou yuan para reais, com imposto e IOF.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-content">
+    <section class="tool-section">
+      <div class="tool-card">
+        <h1>Compras internacionais: quanto fica em reais?</h1>
+        <p class="tool-lead">Converta o preço de uma compra lá de fora, some o que o checkout cobrar e compare com o preço no Brasil.</p>
+        <form id="ciForm" class="cc-campos" novalidate onsubmit="return false">
+          <div class="ci-linha-moeda">
+            <div>
+              <label class="cc-label" for="ciMoeda">Moeda</label>
+              <select id="ciMoeda" class="tool-input">
+                <option value="USD">Dólar (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="GBP">Libra (GBP)</option>
+                <option value="CNY">Yuan (CNY)</option>
+              </select>
+            </div>
+            <div>
+              <label class="cc-label" for="ciPreco">Preço do produto na moeda da loja</label>
+              <input id="ciPreco" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 30,00">
+            </div>
+          </div>
+          <label class="cc-label" for="ciFrete">Frete internacional na mesma moeda (opcional)</label>
+          <input id="ciFrete" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 5,00">
+          <label class="cc-label" for="ciCotacao">Cotação: quantos reais vale 1 unidade da moeda</label>
+          <input id="ciCotacao" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 5,4600">
+          <p id="ciCotacaoStatus" class="ci-ajuda" role="status"></p>
+          <h2 class="ci-secao">O que o checkout e o cartão cobram (preencha só o que souber)</h2>
+          <div class="ci-par">
+            <div>
+              <label class="cc-label" for="ciImposto">Imposto e taxas (%)</label>
+              <input id="ciImposto" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 20">
+            </div>
+            <div>
+              <label class="cc-label" for="ciIof">IOF (%)</label>
+              <input id="ciIof" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3,5">
+            </div>
+            <div>
+              <label class="cc-label" for="ciSpread">Diferença da cotação do cartão (%)</label>
+              <input id="ciSpread" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3">
+            </div>
+          </div>
+          <p class="ci-ajuda">As regras e as alíquotas de importação mudam e variam por loja e por valor: use o percentual que o checkout da loja ou o app do cartão mostrar. Em branco vale zero.</p>
+          <label class="cc-label" for="ciNacional">Preço do mesmo produto no Brasil, em R$ (opcional, para comparar)</label>
+          <input id="ciNacional" class="tool-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 189,90">
+        </form>
+        <div class="cc-exemplos">
+          <span>Testar com um exemplo:</span>
+          <button type="button" class="cc-chip" data-exemplo="USD|30|5|20|3,5|189,90">US$ 30 + frete US$ 5, imposto 20%</button>
+          <button type="button" class="cc-chip" data-exemplo="EUR|120|15|0|0|749">€ 120 + frete € 15, sem imposto</button>
+          <button type="button" class="cc-chip" data-exemplo="USD|250|20|60|6,38|1999">US$ 250 + frete US$ 20, imposto 60%</button>
+        </div>
+        <div class="tool-buttons-row">
+          <button id="ciCalcular" type="button" class="tool-btn">Calcular em reais</button>
+        </div>
+        <p id="ciAviso" class="aviso" role="status" hidden></p>
+        <div id="ciResultado" class="cc-resultado" role="region" aria-live="polite" hidden>
+          <p class="cc-nota">Total estimado em reais</p>
+          <p id="ciTotal" class="ci-total"></p>
+          <ul id="ciLinhas" class="cc-lista"></ul>
+          <p id="ciExtra" class="cc-nota"></p>
+          <p id="ciComparacao" class="ci-comparacao" hidden></p>
+          <p class="cc-aviso-legal">Estimativa informativa. O valor final é o que a loja e o cartão cobrarem. Esta ferramenta não embute alíquotas de imposto: use o percentual mostrado no checkout.</p>
+        </div>
+        <p class="nota">Os valores que você digita ficam no seu navegador. A única consulta de rede busca a cotação do dia e leva só o código da moeda.</p>
+      </div>
+    </section>
+  </main>
+  <script src="numeros-br.js"></script>
+  <script src="compras-internacionais-calculo.js"></script>
+  <script src="compras-internacionais.js"></script>
+</body>
+</html>

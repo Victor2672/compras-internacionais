@@ -1,0 +1,5 @@
+{
+  "name": "compras-internacionais",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
